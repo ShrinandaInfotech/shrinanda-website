@@ -5,48 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shrinanda Infotech | Tech | Culture | Future</title>
   <link rel="icon" href="favicon.png" />
+  <!-- Crisp Standard Icons (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="scroll-progress"></div>
 
+  <!-- Consistent Navbar (Stays visible on all sections/tabs) -->
   <nav class="navbar">
-    <a href="index.html" class="logo-wrap">
+    <a href="#home" class="logo-wrap">
       <img src="favicon.png" alt="Shrinanda Infotech Logo" />
       <span>Shrinanda Infotech</span>
     </a>
-    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="services.html">Services</a></li>
-      <li><a href="projects.html">Projects</a></li>
-      <li><a href="internships.html">Internships</a></li>
-      <li><a href="gallery.html">Gallery</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
-    <a href="https://wa.me/917038911897?text=Hello%20Shrinanda%20Infotech,%20I%20would%20like%20to%20connect." target="_blank" class="btn btn-primary">Let's Talk</a>
+    <a href="https://wa.me/917038911897?text=Hello%20Shrinanda%20Infotech,%20I%20would%20like%20to%20connect." target="_blank" class="btn btn-primary">
+      <i class="fa-brands fa-whatsapp"></i> Let's Talk
+    </a>
   </nav>
 
-  <section class="hero">
+  <!-- 1. HOME / HERO -->
+  <section class="hero" id="home">
     <div>
-      <span class="hero-tag">MSME Registered IT Company • Nashik</span>
+      <span class="hero-tag"><i class="fa-solid fa-shield-halved"></i> MSME Registered IT Company • Nashik</span>
       <h1>Building Smart <span class="grad-text">Digital Futures</span> Together</h1>
       <div class="typewriter-line" id="typewriter"></div>
-      <p>Modern software, web and mobile applications, custom IT solutions, and an industrial internship hub for Diploma and Engineering students.</p>
+      <p>Enterprise software, web & mobile applications, custom IT solutions, and an industrial internship hub for Diploma and Engineering students.</p>
       <div class="hero-actions">
-        <a href="services.html" class="btn btn-primary">Explore Services</a>
-        <a href="contact.html" class="btn btn-outline">Contact Us</a>
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a href="#contact" class="btn btn-outline">Contact Us</a>
       </div>
     </div>
-    <div class="hero-3d-wrap">
-      <div class="globe-logo-center">
-        <img src="favicon.png" alt="Shrinanda Infotech Logo" />
-      </div>
+    <div class="hero-3d-wrap" title="Click or drag to interact with 3D Tech Globe">
       <canvas id="hero-3d-canvas"></canvas>
+      <span class="globe-hint"><i class="fa-solid fa-hand-pointer"></i> Drag or Click Globe</span>
     </div>
   </section>
 
+  <!-- Stats -->
   <div class="stats-row reveal">
     <div class="stat-card tilt-card">
       <h2 class="grad-text counter" data-target="99" data-suffix="%">0%</h2>
@@ -62,99 +67,218 @@
     </div>
   </div>
 
-  <div class="marquee-wrap">
-    <div class="marquee-inner">
-      <span>Web & App Development</span> •
-      <span>Tech | Culture | Future</span> •
-      <span>Custom IT Solutions</span> •
-      <span>Diploma & BE Internships</span> •
-      <span>Cloud & E-Commerce</span> •
-      <span>Digital Marketing</span> •
-      <span>Web & App Development</span>
-    </div>
-  </div>
-
+  <!-- 2. SERVICES (with high-res images) -->
   <section class="section reveal" id="services">
     <h2 class="section-title">Our <span class="grad-text">Services</span></h2>
     <p class="section-sub">Complete IT solutions for growing businesses and hands-on industry training for students.</p>
     <div class="grid">
       <div class="card service-card tilt-card">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80" alt="Web and Software Development" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Web and Software Development" loading="lazy" />
         </div>
         <div class="card-body">
           <h3>Web & Software Development</h3>
-          <p>Modern business websites, custom dashboards, and scalable web applications built for speed.</p>
-          <a href="services.html" class="card-link">Explore Service →</a>
+          <p>Modern business websites, custom dashboards, and scalable web applications built for speed and reliability.</p>
+          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
       <div class="card service-card tilt-card">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="Mobile App Development" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=700&q=80" alt="Mobile App Development" loading="lazy" />
         </div>
         <div class="card-body">
           <h3>Mobile App Development</h3>
           <p>Android and cross-platform Flutter apps with clean UI/UX and seamless API integration.</p>
-          <a href="services.html" class="card-link">Explore Service →</a>
+          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
       <div class="card service-card tilt-card">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="E-Commerce Solutions" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80" alt="E-Commerce Solutions" loading="lazy" />
         </div>
         <div class="card-body">
           <h3>E-Commerce Solutions</h3>
           <p>Online stores with product catalogs, cart systems, order tracking, and payment gateways.</p>
-          <a href="services.html" class="card-link">Explore Service →</a>
+          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
       <div class="card service-card tilt-card">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Internships and Project Guidance" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=700&q=80" alt="Internships and Live Projects" loading="lazy" />
         </div>
         <div class="card-body">
           <h3>Internships & Live Projects</h3>
           <p>Industry-ready training and major project guidance for Diploma and Engineering students.</p>
-          <a href="internships.html" class="card-link">View Internships →</a>
+          <a href="#internships" class="card-link">View Tracks <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
       <div class="card service-card tilt-card">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80" alt="Digital Marketing and Branding" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Digital Marketing and Branding" loading="lazy" />
         </div>
         <div class="card-body">
           <h3>Digital Marketing & Design</h3>
           <p>Social media campaigns, promotional reels, graphic design, and corporate branding.</p>
-          <a href="services.html" class="card-link">Explore Service →</a>
+          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
       <div class="card service-card tilt-card">
         <div class="card-img-wrap">
-          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Cloud Solutions" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80" alt="Cloud and Custom IT" loading="lazy" />
         </div>
         <div class="card-body">
           <h3>Cloud & Custom IT</h3>
           <p>Reliable hosting, database automation, and tailored software infrastructure for businesses.</p>
-          <a href="services.html" class="card-link">Explore Service →</a>
+          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 3. PROJECTS -->
+  <section class="section alt-bg reveal" id="projects">
+    <h2 class="section-title">Featured <span class="grad-text">Projects</span></h2>
+    <p class="section-sub">A glimpse into the web platforms, mobile apps, and automation solutions we deliver.</p>
+    <div class="grid">
+      <div class="card service-card tilt-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Business Analytics Dashboard" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>Smart Business Dashboards</h3>
+          <p>Real-time analytics, lead tracking, and automated reporting portals for growing teams.</p>
+        </div>
+      </div>
+      <div class="card service-card tilt-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=80" alt="E-Commerce Platform" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>Retail E-Commerce Stores</h3>
+          <p>Fast mobile-first online shopping experiences with UPI integration and order management.</p>
+        </div>
+      </div>
+      <div class="card service-card tilt-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=80" alt="Student Management Portal" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>Academic & Project Portals</h3>
+          <p>Custom portals helping Diploma and BE students manage projects, mentorship, and submissions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERNSHIPS -->
+  <section class="section reveal" id="internships">
+    <h2 class="section-title">Industrial <span class="grad-text">Internships</span></h2>
+    <p class="section-sub">Practical, hands-on training designed for Diploma, BCA, BCS, and Engineering students in Nashik.</p>
+    <div class="grid">
+      <div class="card tilt-card">
+        <div class="feature-icon"><i class="fa-solid fa-code"></i></div>
+        <h3>Full-Stack Web Development</h3>
+        <p>HTML, CSS, JavaScript, React, backend APIs, and live project deployment workflows.</p>
+      </div>
+      <div class="card tilt-card">
+        <div class="feature-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h3>Mobile App Development</h3>
+        <p>Build real Android & Flutter applications from UI design to database connectivity.</p>
+      </div>
+      <div class="card tilt-card">
+        <div class="feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <h3>Digital Marketing & Branding</h3>
+        <p>Meta ads, content strategy, reels production, and modern social media management.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GALLERY -->
+  <section class="section alt-bg reveal" id="gallery">
+    <h2 class="section-title">Life at <span class="grad-text">Shrinanda Infotech</span></h2>
+    <p class="section-sub">Workspace culture, development sprints, and collaborative learning moments.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Modern IT Office" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt="Tech Mentorship" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80" alt="Team Collaboration" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=700&q=80" alt="Software Engineering Workspace" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <!-- 6. ABOUT -->
+  <section class="section reveal" id="about">
+    <h2 class="section-title">About <span class="grad-text">Us</span></h2>
+    <p class="section-sub">An MSME-registered IT services provider and software development company based in Nashik, Maharashtra.</p>
+    <div class="about-box">
+      <div>
+        <span class="hero-tag">WHO WE ARE</span>
+        <h3 style="font-size:1.7rem; color:#0a1128; margin-bottom:12px;">Driving Innovation: <span class="grad-text">Tech | Culture | Future</span></h3>
+        <p style="color:#475569; margin-bottom:14px;">At Shrinanda Infotech, we build reliable software, web applications, mobile apps, and e-commerce platforms tailored for modern businesses.</p>
+        <p style="color:#475569;">Alongside client solutions, we nurture future engineers through hands-on internships and practical major project mentorship.</p>
+      </div>
+      <div style="text-align:center;">
+        <img src="favicon.png" alt="Shrinanda Infotech Official Logo" style="max-width: 170px; width: 100%; border-radius: 16px;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CONTACT (with Crisp Standard Vector Icons) -->
+  <section class="section alt-bg reveal" id="contact">
+    <h2 class="section-title">Contact <span class="grad-text">Us</span></h2>
+    <p class="section-sub">Have a project in mind or want to enquire about internships? Reach out directly.</p>
+    <div class="contact-layout">
+      <div class="contact-info-list">
+        <div class="contact-info-card">
+          <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div>
+            <h4>Office Location</h4>
+            <p>Shrinanda Infotech, Nashik, Maharashtra, India</p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h4>Phone & WhatsApp</h4>
+            <p><a href="tel:7038911897">+91 7038911897</a></p>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <h4>Email Address</h4>
+            <p><a href="mailto:info@shrinandainfotech.com">info@shrinandainfotech.com</a></p>
+          </div>
+        </div>
+      </div>
+
+      <form id="contact-form" class="contact-form-card">
+        <h3>Send Us a Quick Enquiry</h3>
+        <input type="text" id="cf-name" placeholder="Your Full Name" required />
+        <input type="text" id="cf-subject" placeholder="Service / Enquiry (e.g., Website, App, Internship)" required />
+        <textarea id="cf-msg" rows="4" placeholder="Tell us about your requirement..." required></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%;">
+          <i class="fa-brands fa-whatsapp"></i> Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
   <footer>
     <p>&copy; 2026 Shrinanda Infotech, Nashik. All rights reserved.</p>
-    <p style="margin-top:6px;">
-      📞 <a href="tel:7038911897" style="color:#ff9e00;text-decoration:none;">7038911897</a> |
-      ✉️ <a href="mailto:info@shrinandainfotech.com" style="color:#ff9e00;text-decoration:none;">info@shrinandainfotech.com</a>
+    <p style="margin-top:8px;">
+      <i class="fa-solid fa-phone" style="color:#ff7a00;"></i> <a href="tel:7038911897">7038911897</a> &nbsp;|&nbsp;
+      <i class="fa-solid fa-envelope" style="color:#ff7a00;"></i> <a href="mailto:info@shrinandainfotech.com">info@shrinandainfotech.com</a>
     </p>
   </footer>
 
-  <a href="https://wa.me/917038911897" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+  <a href="https://wa.me/917038911897" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="script.js"></script>
