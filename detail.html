@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Details | Shrinanda Infotech</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html#home" class="logo-wrap">
+      <img src="favicon.png" alt="Shrinanda Infotech Logo" />
+      <span>Shrinanda Infotech</span>
+    </a>
+    <a href="index.html#home" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+  </nav>
+
+  <section class="detail-hero">
+    <div class="detail-wrap">
+      <div>
+        <span class="hero-tag" id="d-category">Shrinanda Infotech</span>
+        <h1 style="font-size:2.4rem; color:var(--navy); margin-bottom:14px;" id="d-title">Loading...</h1>
+        <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:14px;" id="d-desc"></p>
+        <ul class="detail-features" id="d-features"></ul>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a id="d-wa" href="https://wa.me/917038911897" target="_blank" class="btn btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
+          </a>
+          <a href="index.html#contact" class="btn btn-outline">Contact Us</a>
+        </div>
+      </div>
+      <div>
+        <img id="d-img" src="" alt="Topic Image" class="detail-img" />
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Shrinanda Infotech, Nashik. All rights reserved.</p>
+    <p style="margin-top:8px;">
+      <i class="fa-solid fa-phone" style="color:#ff7a00;"></i> <a href="tel:7038911897">7038911897</a> &nbsp;|&nbsp;
+      <i class="fa-solid fa-envelope" style="color:#ff7a00;"></i> <a href="mailto:info@shrinandainfotech.com">info@shrinandainfotech.com</a>
+    </p>
+  </footer>
+
+  <script>
+    const topics = {
+      'web-dev': {
+        category: 'Service',
+        title: 'Web & Software Development',
+        desc: 'We design and build fast, responsive business websites, custom admin dashboards, and scalable web applications tailored to your workflow.',
+        img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
+        features: ['Responsive mobile-first design', 'Custom dashboards & automation', 'Clean HTML, CSS, JS, React & backend APIs', 'Ongoing maintenance & support']
+      },
+      'app-dev': {
+        category: 'Service',
+        title: 'Mobile App Development',
+        desc: 'User-friendly Android and cross-platform Flutter applications built for performance, smooth UI/UX, and reliable API connectivity.',
+        img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80',
+        features: ['Android & cross-platform Flutter apps', 'Clean, intuitive UI/UX design', 'Payment & notification integration', 'Play Store deployment support']
+      },
+      'ecommerce': {
+        category: 'Service',
+        title: 'E-Commerce Solutions',
+        desc: 'Complete online stores with product catalogs, cart & checkout, UPI/payment gateways, and simple order management panels.',
+        img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
+        features: ['Product catalog & inventory management', 'UPI & online payment integration', 'Order tracking & customer alerts', 'Mobile-optimized shopping experience']
+      },
+      'marketing': {
+        category: 'Service',
+        title: 'Digital Marketing & Design',
+        desc: 'Result-oriented social media campaigns, promotional reels, graphic design, and corporate branding to grow your online presence.',
+        img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
+        features: ['Instagram, Facebook & YouTube campaigns', 'Short-form promotional reels (9:16)', 'Brand-consistent graphics & posters', 'Lead generation strategy']
+      },
+      'cloud': {
+        category: 'Service',
+        title: 'Cloud & Custom IT',
+        desc: 'Reliable hosting setup, database automation, Google Workspace integrations, and custom IT infrastructure for growing teams.',
+        img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
+        features: ['Domain, hosting & SSL setup', 'Database & spreadsheet automation', 'Backup & uptime monitoring', 'Dedicated technical guidance']
+      },
+      'proj-dashboard': {
+        category: 'Featured Project',
+        title: 'Smart Business Dashboards',
+        desc: 'Real-time analytics, lead tracking, and automated reporting portals built to simplify daily business operations.',
+        img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
+        features: ['Live enquiry & lead tracking', 'Custom reports & status filters', 'WhatsApp quick-action links', 'Role-based access control']
+      },
+      'proj-ecommerce': {
+        category: 'Featured Project',
+        title: 'Retail E-Commerce Stores',
+        desc: 'Fast, mobile-first online shopping platforms with UPI integration, cart management, and smooth checkout flows.',
+        img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80',
+        features: ['Quick product search & filters', 'Secure checkout flow', 'Order history & invoice generation', 'Admin product panel']
+      },
+      'proj-academic': {
+        category: 'Featured Project',
+        title: 'Academic & Project Portals',
+        desc: 'Structured portals designed for Diploma and Engineering students to track major project enquiries, mentorship, and submissions.',
+        img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
+        features: ['Student enquiry collection forms', 'Progress & submission tracking', 'Direct mentor communication', 'Mobile-friendly interface']
+      },
+      'int-web': {
+        category: 'Internship Track',
+        title: 'Full-Stack Web Development Internship',
+        desc: 'Hands-on industrial training covering HTML, CSS, JavaScript, React, backend APIs, and live deployment workflows for students.',
+        img: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80',
+        features: ['Frontend & backend fundamentals', 'Real-world project building', 'Git & GitHub workflow practice', 'Major project mentorship']
+      },
+      'int-app': {
+        category: 'Internship Track',
+        title: 'Mobile App Development Internship',
+        desc: 'Learn to build practical Android and Flutter apps from UI design to database and API integration.',
+        img: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80',
+        features: ['UI/UX layout & navigation', 'API & database connectivity', 'Testing on real devices', 'Guided project completion']
+      },
+      'int-marketing': {
+        category: 'Internship Track',
+        title: 'Digital Marketing & Branding Internship',
+        desc: 'Practical exposure to Meta ads, content strategy, short-form video reels, and social media management.',
+        img: 'https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=900&q=80',
+        features: ['Campaign planning & Meta basics', 'Reels & poster design workflow', 'Content calendar management', 'Analytics & audience insights']
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = params.get('topic') || 'web-dev';
+    const data = topics[key] || topics['web-dev'];
+
+    document.title = data.title + ' | Shrinanda Infotech';
+    document.getElementById('d-category').textContent = data.category;
+    document.getElementById('d-title').textContent = data.title;
+    document.getElementById('d-desc').textContent = data.desc;
+    document.getElementById('d-img').src = data.img;
+    document.getElementById('d-img').alt = data.title;
+
+    const list = document.getElementById('d-features');
+    data.features.forEach(item => {
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${item}`;
+      list.appendChild(li);
+    });
+
+    const waMsg = encodeURIComponent(`Hello Shrinanda Infotech, I would like to know more about: ${data.title}`);
+    document.getElementById('d-wa').href = `https://wa.me/917038911897?text=${waMsg}`;
+  </script>
+</body>
+</html>
