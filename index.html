@@ -11,7 +11,7 @@
 <body>
   <div id="scroll-progress"></div>
 
-  <!-- Navbar -->
+  <!-- Navbar with Hover Dropdowns -->
   <nav class="navbar">
     <a href="#home" class="logo-wrap">
       <img src="favicon.png" alt="Shrinanda Infotech Logo" />
@@ -20,9 +20,36 @@
     <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
     <ul class="nav-links" id="nav-links">
       <li><a href="#home" class="active">Home</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#internships">Internships</a></li>
+
+      <li class="dropdown">
+        <a href="#services">Services <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="detail.html?topic=web-dev">Web & Software Development</a></li>
+          <li><a href="detail.html?topic=app-dev">Mobile App Development</a></li>
+          <li><a href="detail.html?topic=ecommerce">E-Commerce Solutions</a></li>
+          <li><a href="detail.html?topic=marketing">Digital Marketing & Design</a></li>
+          <li><a href="detail.html?topic=cloud">Cloud & Custom IT</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#projects">Projects <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="detail.html?topic=proj-dashboard">Smart Business Dashboards</a></li>
+          <li><a href="detail.html?topic=proj-ecommerce">Retail E-Commerce Stores</a></li>
+          <li><a href="detail.html?topic=proj-academic">Academic & Project Portals</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#internships">Internships <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="detail.html?topic=int-web">Full-Stack Web Development</a></li>
+          <li><a href="detail.html?topic=int-app">Mobile App Development</a></li>
+          <li><a href="detail.html?topic=int-marketing">Digital Marketing & Branding</a></li>
+        </ul>
+      </li>
+
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -45,7 +72,7 @@
       </div>
     </div>
     <div class="hero-3d-wrap" title="Click or drag to interact with 3D Tech Globe">
-      <!-- ONLY this globe center logo is Circular Navy-Blue with ONE Clean Orange Ring -->
+      <!-- Circular Navy-Blue Logo Core (#081c45) with ONE Clean Orange Ring -->
       <div class="globe-logo-3d">
         <img src="favicon.png" alt="Shrinanda Infotech Official Logo" />
       </div>
@@ -82,7 +109,7 @@
         <div class="card-body">
           <h3>Web & Software Development</h3>
           <p>Modern business websites, custom dashboards, and scalable web applications built for speed and reliability.</p>
-          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=web-dev" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
@@ -93,7 +120,7 @@
         <div class="card-body">
           <h3>Mobile App Development</h3>
           <p>Android and cross-platform Flutter apps with clean UI/UX and seamless API integration.</p>
-          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=app-dev" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
@@ -104,7 +131,7 @@
         <div class="card-body">
           <h3>E-Commerce Solutions</h3>
           <p>Online stores with product catalogs, cart systems, order tracking, and payment gateways.</p>
-          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=ecommerce" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
@@ -126,7 +153,7 @@
         <div class="card-body">
           <h3>Digital Marketing & Design</h3>
           <p>Social media campaigns, promotional reels, graphic design, and corporate branding.</p>
-          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=marketing" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
@@ -137,7 +164,7 @@
         <div class="card-body">
           <h3>Cloud & Custom IT</h3>
           <p>Reliable hosting, database automation, and tailored software infrastructure for businesses.</p>
-          <a href="#contact" class="card-link">Enquire Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=cloud" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -155,6 +182,7 @@
         <div class="card-body">
           <h3>Smart Business Dashboards</h3>
           <p>Real-time analytics, lead tracking, and automated reporting portals for growing teams.</p>
+          <a href="detail.html?topic=proj-dashboard" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
       <div class="card service-card">
@@ -164,6 +192,7 @@
         <div class="card-body">
           <h3>Retail E-Commerce Stores</h3>
           <p>Fast mobile-first online shopping experiences with UPI integration and order management.</p>
+          <a href="detail.html?topic=proj-ecommerce" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
       <div class="card service-card">
@@ -173,6 +202,7 @@
         <div class="card-body">
           <h3>Academic & Project Portals</h3>
           <p>Custom portals helping Diploma and BE students manage projects, mentorship, and submissions.</p>
+          <a href="detail.html?topic=proj-academic" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -190,7 +220,7 @@
         <div class="card-body">
           <h3>Full-Stack Web Development</h3>
           <p>HTML, CSS, JavaScript, React, backend APIs, and live project deployment workflows.</p>
-          <a href="#contact" class="card-link">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=int-web" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
@@ -201,7 +231,7 @@
         <div class="card-body">
           <h3>Mobile App Development</h3>
           <p>Build real Android & Flutter applications from UI design to database connectivity.</p>
-          <a href="#contact" class="card-link">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=int-app" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
 
@@ -212,7 +242,7 @@
         <div class="card-body">
           <h3>Digital Marketing & Branding</h3>
           <p>Meta ads, content strategy, reels production, and modern social media management.</p>
-          <a href="#contact" class="card-link">Apply Now <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="detail.html?topic=int-marketing" class="card-link">View Details <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -237,7 +267,7 @@
     <div class="about-box">
       <div>
         <span class="hero-tag">WHO WE ARE</span>
-        <h3 style="font-size:1.7rem; color:#0a1128; margin-bottom:12px;">Driving Innovation: <span class="grad-text">Tech | Culture | Future</span></h3>
+        <h3 style="font-size:1.7rem; color:#081c45; margin-bottom:12px;">Driving Innovation: <span class="grad-text">Tech | Culture | Future</span></h3>
         <p style="color:#475569; margin-bottom:14px;">At Shrinanda Infotech, we build reliable software, web applications, mobile apps, and e-commerce platforms tailored for modern businesses.</p>
         <p style="color:#475569;">Alongside client solutions, we nurture future engineers through hands-on internships and practical major project mentorship.</p>
       </div>
