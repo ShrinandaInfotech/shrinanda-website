@@ -139,14 +139,47 @@ body {
   position: relative; width: 100%; height: 420px;
   display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
-#hero-3d-canvas { width: 100%; height: 100%; cursor: pointer; }
+
+/* Always-Straight 3D Medallion Logo inside the Globe */
+.globe-logo-3d {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 118px; height: 118px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #f1f5f9);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 2;
+  pointer-events: none;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 18px 36px rgba(10, 17, 40, 0.22),
+    0 0 0 6px rgba(255, 122, 0, 0.14),
+    0 0 28px rgba(106, 13, 173, 0.24),
+    inset 0 -6px 14px rgba(10, 17, 40, 0.1);
+  animation: logoFloat3D 4s ease-in-out infinite;
+}
+
+.globe-logo-3d img {
+  width: 74%; height: 74%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(10, 17, 40, 0.18));
+}
+
+@keyframes logoFloat3D {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -55%) scale(1.04); }
+}
+
+#hero-3d-canvas { width: 100%; height: 100%; cursor: pointer; position: relative; z-index: 1; }
 .globe-hint {
   position: absolute; bottom: 8px;
   font-size: 0.8rem; color: var(--text-muted);
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.9);
   padding: 4px 12px; border-radius: 20px;
   border: 1px solid var(--border-light);
   pointer-events: none;
+  z-index: 3;
 }
 
 /* Stats */
@@ -191,14 +224,6 @@ body {
   display: inline-flex; align-items: center; gap: 6px;
 }
 .card-link:hover { color: var(--orange); }
-
-.feature-icon {
-  width: 52px; height: 52px; border-radius: 14px;
-  background: rgba(106, 13, 173, 0.08);
-  color: var(--purple); font-size: 1.35rem;
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: 16px;
-}
 
 /* Gallery */
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
@@ -273,6 +298,7 @@ footer a { color: #ff9e00; text-decoration: none; }
   .hero p { margin-inline: auto; }
   .hero-actions { justify-content: center; }
   .hero-3d-wrap { height: 320px; }
+  .globe-logo-3d { width: 92px; height: 92px; }
 }
 @media (max-width: 768px) {
   .menu-toggle { display: block; }
