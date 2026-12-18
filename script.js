@@ -23,7 +23,7 @@ window.addEventListener('scroll', () => {
     const top = sec.offsetTop - 130;
     if (window.scrollY >= top) current = sec.getAttribute('id');
   });
-  document.querySelectorAll('.nav-links a').forEach(a => {
+  document.querySelectorAll('.nav-links > li > a').forEach(a => {
     a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
   });
 });
@@ -98,7 +98,7 @@ if (canvas && typeof THREE !== 'undefined') {
   const positions = new Float32Array(dotCount * 3);
   const colors = new Float32Array(dotCount * 3);
   const palette = [
-    new THREE.Color(0x0a1128),
+    new THREE.Color(0x081c45),
     new THREE.Color(0x6a0dad),
     new THREE.Color(0xd9257a),
     new THREE.Color(0xff7a00)
