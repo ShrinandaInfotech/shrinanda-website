@@ -9,22 +9,65 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div id="scroll-progress"></div>
+
+  <!-- Full Navbar with Hover Dropdowns (Same as Home Page) -->
   <nav class="navbar">
     <a href="index.html#home" class="logo-wrap">
       <img src="favicon.png" alt="Shrinanda Infotech Logo" />
       <span>Shrinanda Infotech</span>
     </a>
-    <a href="index.html#home" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    <button class="menu-toggle" id="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+
+      <li class="dropdown">
+        <a href="index.html#services">Services <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="detail.html?topic=web-dev">Web & Software Development</a></li>
+          <li><a href="detail.html?topic=app-dev">Mobile App Development</a></li>
+          <li><a href="detail.html?topic=ecommerce">E-Commerce Solutions</a></li>
+          <li><a href="detail.html?topic=marketing">Digital Marketing & Design</a></li>
+          <li><a href="detail.html?topic=cloud">Cloud & Custom IT</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="index.html#projects">Projects <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="detail.html?topic=proj-dashboard">Smart Business Dashboards</a></li>
+          <li><a href="detail.html?topic=proj-ecommerce">Retail E-Commerce Stores</a></li>
+          <li><a href="detail.html?topic=proj-academic">Academic & Project Portals</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="index.html#internships">Internships <i class="fa-solid fa-chevron-down" style="font-size:0.75rem;"></i></a>
+        <ul class="dropdown-menu">
+          <li><a href="detail.html?topic=int-web">Full-Stack Web Development</a></li>
+          <li><a href="detail.html?topic=int-app">Mobile App Development</a></li>
+          <li><a href="detail.html?topic=int-marketing">Digital Marketing & Branding</a></li>
+        </ul>
+      </li>
+
+      <li><a href="index.html#gallery">Gallery</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/917038911897?text=Hello%20Shrinanda%20Infotech,%20I%20would%20like%20to%20connect." target="_blank" class="btn btn-primary">
+      <i class="fa-brands fa-whatsapp"></i> Let's Talk
+    </a>
   </nav>
 
+  <!-- Hero Section -->
   <section class="detail-hero">
     <div class="detail-wrap">
       <div>
         <span class="hero-tag" id="d-category">Shrinanda Infotech</span>
         <h1 style="font-size:2.4rem; color:var(--navy); margin-bottom:14px;" id="d-title">Loading...</h1>
-        <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:14px;" id="d-desc"></p>
-        <ul class="detail-features" id="d-features"></ul>
-        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <p style="color:var(--text-muted); font-size:1.05rem; margin-bottom:16px;" id="d-desc"></p>
+        <div class="detail-badges" id="d-badges"></div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:22px;">
           <a id="d-wa" href="https://wa.me/917038911897" target="_blank" class="btn btn-primary">
             <i class="fa-brands fa-whatsapp"></i> Enquire on WhatsApp
           </a>
@@ -37,6 +80,36 @@
     </div>
   </section>
 
+  <!-- Deep-Dive Details Section -->
+  <section class="section" style="padding-top:50px;">
+    <div class="detail-content-grid">
+      <div class="detail-card">
+        <h3><i class="fa-solid fa-layer-group" style="color:var(--orange);"></i> <span id="d-modules-title">Key Highlights & Modules</span></h3>
+        <ul class="detail-features" id="d-features"></ul>
+      </div>
+
+      <div class="detail-card">
+        <h3><i class="fa-solid fa-award" style="color:var(--pink);"></i> <span id="d-std-title">Standards & Deliverables</span></h3>
+        <ul class="detail-features" id="d-standards"></ul>
+      </div>
+    </div>
+
+    <div class="detail-card" style="margin-top:26px;">
+      <h3><i class="fa-solid fa-list-check" style="color:var(--purple);"></i> Execution Roadmap / Process</h3>
+      <div class="roadmap-grid" id="d-roadmap"></div>
+    </div>
+
+    <div class="detail-card" style="margin-top:26px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; background:linear-gradient(135deg, rgba(255,122,0,0.06), rgba(106,13,173,0.06));">
+      <div>
+        <h3 style="margin-bottom:4px;">Tools & Technologies Covered</h3>
+        <div class="tech-pills" id="d-tech"></div>
+      </div>
+      <a id="d-wa-bottom" href="https://wa.me/917038911897" target="_blank" class="btn btn-primary">
+        <i class="fa-brands fa-whatsapp"></i> Get Syllabus / Quote
+      </a>
+    </div>
+  </section>
+
   <footer>
     <p>&copy; 2026 Shrinanda Infotech, Nashik. All rights reserved.</p>
     <p style="margin-top:8px;">
@@ -45,84 +118,325 @@
     </p>
   </footer>
 
+  <a href="https://wa.me/917038911897" target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
   <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    }
+
     const topics = {
       'web-dev': {
-        category: 'Service',
+        category: 'IT Service',
         title: 'Web & Software Development',
-        desc: 'We design and build fast, responsive business websites, custom admin dashboards, and scalable web applications tailored to your workflow.',
+        desc: 'We architect, design, and build responsive corporate websites, custom business software, and scalable web applications aligned with modern web performance and security standards.',
         img: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
-        features: ['Responsive mobile-first design', 'Custom dashboards & automation', 'Clean HTML, CSS, JS, React & backend APIs', 'Ongoing maintenance & support']
+        badges: ['Mobile-First Responsive', 'SEO Ready', 'Custom Admin Panels'],
+        modulesTitle: 'What We Build',
+        features: [
+          'Corporate & portfolio websites with modern UI/UX',
+          'Custom ERP, CRM, and business workflow dashboards',
+          'REST API development & third-party integrations',
+          'Lead capture forms with automated WhatsApp/Sheet sync'
+        ],
+        stdTitle: 'Engineering & Quality Standards',
+        standards: [
+          'Clean, maintainable code & Git version control',
+          'Cross-browser & multi-device responsive testing',
+          'HTTPS/SSL security & basic performance optimization',
+          'Post-launch bug-fix support & deployment handover'
+        ],
+        roadmap: [
+          { step: '01', title: 'Discovery', desc: 'Requirement gathering & sitemap planning' },
+          { step: '02', title: 'UI/UX Design', desc: 'Wireframes & brand-matched layouts' },
+          { step: '03', title: 'Development', desc: 'Frontend, backend & database integration' },
+          { step: '04', title: 'Launch', desc: 'Testing, hosting & live deployment' }
+        ],
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Node.js / PHP', 'MySQL / Firebase', 'GitHub']
       },
       'app-dev': {
-        category: 'Service',
+        category: 'IT Service',
         title: 'Mobile App Development',
-        desc: 'User-friendly Android and cross-platform Flutter applications built for performance, smooth UI/UX, and reliable API connectivity.',
+        desc: 'Native Android and cross-platform Flutter applications crafted for smooth navigation, reliable backend connectivity, and scalable user growth.',
         img: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80',
-        features: ['Android & cross-platform Flutter apps', 'Clean, intuitive UI/UX design', 'Payment & notification integration', 'Play Store deployment support']
+        badges: ['Android & Flutter', 'Clean UI/UX', 'API Connected'],
+        modulesTitle: 'Core Capabilities',
+        features: [
+          'Cross-platform apps for Android & iOS via Flutter',
+          'User authentication, OTP login & role-based dashboards',
+          'Push notifications, GPS tracking & payment gateways',
+          'Offline-friendly local data caching where needed'
+        ],
+        stdTitle: 'Quality & Deployment Standards',
+        standards: [
+          'Material Design / modern mobile usability guidelines',
+          'Testing across multiple Android screen sizes',
+          'Secure API token handling & database rules',
+          'Google Play Store build & listing guidance'
+        ],
+        roadmap: [
+          { step: '01', title: 'App Flow', desc: 'Screens, user journey & feature scope' },
+          { step: '02', title: 'UI Prototype', desc: 'Clean mobile interface & brand colors' },
+          { step: '03', title: 'Build & API', desc: 'App coding, backend & DB connection' },
+          { step: '04', title: 'Release', desc: 'Device testing, APK/AAB & Play Store' }
+        ],
+        tech: ['Flutter', 'Dart', 'Android', 'REST APIs', 'Firebase', 'SQLite', 'UPI Gateways']
       },
       'ecommerce': {
-        category: 'Service',
+        category: 'IT Service',
         title: 'E-Commerce Solutions',
-        desc: 'Complete online stores with product catalogs, cart & checkout, UPI/payment gateways, and simple order management panels.',
+        desc: 'End-to-end online stores tailored for retail brands, wholesalers, and local businesses—built to convert mobile visitors into repeat customers.',
         img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80',
-        features: ['Product catalog & inventory management', 'UPI & online payment integration', 'Order tracking & customer alerts', 'Mobile-optimized shopping experience']
+        badges: ['UPI & Online Payments', 'Order Tracking', 'Mobile-First'],
+        modulesTitle: 'Store Features',
+        features: [
+          'Structured product catalog, categories & smart filters',
+          'Shopping cart, coupons & fast checkout experience',
+          'UPI, card & net-banking payment gateway integration',
+          'Admin dashboard for inventory, pricing & order status'
+        ],
+        stdTitle: 'Business & Compliance Readiness',
+        standards: [
+          'GST-friendly invoice & order summary format',
+          'SSL encrypted checkout & trusted payment flow',
+          'Fast image optimization for mobile data users',
+          'WhatsApp order alerts & customer support links'
+        ],
+        roadmap: [
+          { step: '01', title: 'Catalog Setup', desc: 'Categories, variants & pricing structure' },
+          { step: '02', title: 'Store Design', desc: 'Conversion-focused mobile-first theme' },
+          { step: '03', title: 'Payments', desc: 'UPI gateway & shipping rule setup' },
+          { step: '04', title: 'Go Live', desc: 'Test orders, training & live launch' }
+        ],
+        tech: ['HTML/CSS/JS', 'React / PHP', 'Razorpay / UPI', 'MySQL', 'WhatsApp API', 'SSL']
       },
       'marketing': {
-        category: 'Service',
+        category: 'IT Service',
         title: 'Digital Marketing & Design',
-        desc: 'Result-oriented social media campaigns, promotional reels, graphic design, and corporate branding to grow your online presence.',
+        desc: 'Data-backed digital marketing campaigns, high-engagement 9:16 reels, graphic design, and strict brand-identity management for businesses.',
         img: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
-        features: ['Instagram, Facebook & YouTube campaigns', 'Short-form promotional reels (9:16)', 'Brand-consistent graphics & posters', 'Lead generation strategy']
+        badges: ['Meta Ads Ready', '9:16 Reels', 'Brand Identity'],
+        modulesTitle: 'Services Included',
+        features: [
+          'Instagram, Facebook & YouTube Shorts content strategy',
+          'Short-form vertical video production & editing (9:16)',
+          'Corporate posters, reception signage & social creatives',
+          'Meta Ads setup for local reach & lead generation'
+        ],
+        stdTitle: 'Brand & Campaign Standards',
+        standards: [
+          'Consistent logo, color & typography preservation',
+          'Audience targeting & structured monthly content calendar',
+          'Clear call-to-action (CTA) pointing to WhatsApp/forms',
+          'Performance review of reach, clicks & enquiries'
+        ],
+        roadmap: [
+          { step: '01', title: 'Brand Audit', desc: 'Goals, target audience & brand assets' },
+          { step: '02', title: 'Creative Plan', desc: 'Scripts, reels & poster calendar' },
+          { step: '03', title: 'Execution', desc: 'Publishing & paid ad campaign setup' },
+          { step: '04', title: 'Optimize', desc: 'Insights tracking & campaign tuning' }
+        ],
+        tech: ['Meta Business Suite', 'Canva / Photoshop', 'Reels Editing', 'Google Analytics', 'SEO']
       },
       'cloud': {
-        category: 'Service',
+        category: 'IT Service',
         title: 'Cloud & Custom IT',
-        desc: 'Reliable hosting setup, database automation, Google Workspace integrations, and custom IT infrastructure for growing teams.',
+        desc: 'Reliable domain hosting, cloud deployment, Google Workspace automation, and tailored software infrastructure that reduces manual work.',
         img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80',
-        features: ['Domain, hosting & SSL setup', 'Database & spreadsheet automation', 'Backup & uptime monitoring', 'Dedicated technical guidance']
+        badges: ['Hosting & SSL', 'Workflow Automation', 'GitHub Pipelines'],
+        modulesTitle: 'Solutions Offered',
+        features: [
+          'Domain setup, DNS configuration & SSL security',
+          'Google Forms, Sheets & Apps Script automation',
+          'GitHub repository setup & static/cloud hosting',
+          'Backup workflows & regular uptime monitoring'
+        ],
+        stdTitle: 'Reliability Standards',
+        standards: [
+          'Cost-effective infrastructure with zero unnecessary lock-in',
+          'Structured access permissions & backup hygiene',
+          'Clean documentation for internal team handover',
+          'Fast troubleshooting & configuration support'
+        ],
+        roadmap: [
+          { step: '01', title: 'Assessment', desc: 'Audit existing tools & manual bottlenecks' },
+          { step: '02', title: 'Architecture', desc: 'Select right cloud/hosting stack' },
+          { step: '03', title: 'Automation', desc: 'Configure scripts, DNS & deployments' },
+          { step: '04', title: 'Handover', desc: 'Documentation & ongoing support' }
+        ],
+        tech: ['GitHub Pages', 'Vercel', 'Google Apps Script', 'Google Workspace', 'DNS/SSL', 'Cloud DB']
       },
       'proj-dashboard': {
         category: 'Featured Project',
         title: 'Smart Business Dashboards',
-        desc: 'Real-time analytics, lead tracking, and automated reporting portals built to simplify daily business operations.',
+        desc: 'Real-time analytics, lead tracking, and automated reporting portals designed to give business owners instant visibility into daily operations.',
         img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
-        features: ['Live enquiry & lead tracking', 'Custom reports & status filters', 'WhatsApp quick-action links', 'Role-based access control']
+        badges: ['Real-Time Tracking', 'WhatsApp Actions', 'Automated Reports'],
+        modulesTitle: 'Core Project Modules',
+        features: [
+          'Centralized lead & enquiry capture dashboard',
+          'Status tracking (New, Follow-up, Confirmed, Closed)',
+          'One-click WhatsApp & call actions for staff',
+          'Visual summaries for quick weekly decision-making'
+        ],
+        stdTitle: 'Technical Standards',
+        standards: [
+          'Low-cost, maintainable stack (Sheets/Apps Script or SQL)',
+          'Mobile & desktop browser compatibility',
+          'Fast search, sorting & date-range filtering',
+          'Clean data validation to prevent duplicate entries'
+        ],
+        roadmap: [
+          { step: '01', title: 'Data Flow', desc: 'Map enquiry sources & status stages' },
+          { step: '02', title: 'UI Build', desc: 'Dashboard layout & filter controls' },
+          { step: '03', title: 'Integration', desc: 'Connect forms & WhatsApp links' },
+          { step: '04', title: 'Adoption', desc: 'Team walkthrough & live tracking' }
+        ],
+        tech: ['Google Sheets', 'Apps Script', 'JavaScript', 'HTML/CSS', 'WhatsApp API']
       },
       'proj-ecommerce': {
         category: 'Featured Project',
         title: 'Retail E-Commerce Stores',
-        desc: 'Fast, mobile-first online shopping platforms with UPI integration, cart management, and smooth checkout flows.',
+        desc: 'Fast, mobile-first online shopping platforms featuring smooth browsing, UPI integration, cart management, and easy admin controls.',
         img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80',
-        features: ['Quick product search & filters', 'Secure checkout flow', 'Order history & invoice generation', 'Admin product panel']
+        badges: ['Fast Checkout', 'UPI Ready', 'Admin Panel'],
+        modulesTitle: 'Core Project Modules',
+        features: [
+          'Category-wise product showcase with quick search',
+          'Dynamic cart, quantity update & discount codes',
+          'Customer order history & instant confirmation',
+          'Simple admin panel to add/edit products anytime'
+        ],
+        stdTitle: 'Performance Standards',
+        standards: [
+          'Responsive design tested for mobile shoppers',
+          'Optimized images for fast page load speed',
+          'Secure SSL checkout & verified payment callbacks',
+          'Structured order logs for accounting & dispatch'
+        ],
+        roadmap: [
+          { step: '01', title: 'Requirement', desc: 'Product count & delivery areas' },
+          { step: '02', title: 'Design', desc: 'Storefront UI & product cards' },
+          { step: '03', title: 'Checkout', desc: 'Cart & payment gateway testing' },
+          { step: '04', title: 'Launch', desc: 'Live store & admin training' }
+        ],
+        tech: ['HTML5/CSS3', 'JavaScript', 'Payment Gateway', 'Database', 'Responsive UI']
       },
       'proj-academic': {
         category: 'Featured Project',
         title: 'Academic & Project Portals',
-        desc: 'Structured portals designed for Diploma and Engineering students to track major project enquiries, mentorship, and submissions.',
+        desc: 'Structured portals built to help Diploma and Engineering students organize project enquiries, track milestones, and collaborate smoothly with mentors.',
         img: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80',
-        features: ['Student enquiry collection forms', 'Progress & submission tracking', 'Direct mentor communication', 'Mobile-friendly interface']
+        badges: ['Diploma & BE Ready', 'Milestone Tracking', 'Mentor Connect'],
+        modulesTitle: 'Core Project Modules',
+        features: [
+          'Student enquiry & topic selection form integration',
+          'Milestone tracking (Synopsis, Design, Code, Testing)',
+          'Direct mentor contact via WhatsApp click-to-chat',
+          'Centralized record management for batches'
+        ],
+        stdTitle: 'Academic Alignment',
+        standards: [
+          'Aligned with practical project documentation workflows',
+          'Simple interface accessible on both mobile & laptop',
+          'Organized folder & GitHub repo submission habits',
+          'Focus on real-world, demonstrable project outcomes'
+        ],
+        roadmap: [
+          { step: '01', title: 'Enquiry', desc: 'Student registers branch & interest' },
+          { step: '02', title: 'Allocation', desc: 'Topic finalization & scope review' },
+          { step: '03', title: 'Tracking', desc: 'Weekly progress & mentor feedback' },
+          { step: '04', title: 'Submission', desc: 'Demo readiness & report guidance' }
+        ],
+        tech: ['Google Forms', 'Google Sheets', 'Apps Script', 'GitHub', 'Web UI']
       },
       'int-web': {
-        category: 'Internship Track',
+        category: 'Industrial Internship • MSBTE & Engineering',
         title: 'Full-Stack Web Development Internship',
-        desc: 'Hands-on industrial training covering HTML, CSS, JavaScript, React, backend APIs, and live deployment workflows for students.',
+        desc: 'Hands-on industrial training structured for Diploma (MSBTE I-Scheme / K-Scheme), BCA, BCS, and BE/B.Tech students. Built to match Indian IT industry expectations with live coding, Git workflows, and real project deployment.',
         img: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80',
-        features: ['Frontend & backend fundamentals', 'Real-world project building', 'Git & GitHub workflow practice', 'Major project mentorship']
+        badges: ['6 Weeks / 8 Weeks / Custom', 'MSBTE Aligned', 'Live Project & Git'],
+        modulesTitle: 'Curriculum & Practical Modules',
+        features: [
+          'Week 1–2: HTML5, CSS3, Responsive Flexbox/Grid & UI Design',
+          'Week 3–4: JavaScript (DOM, APIs, ES6) & Git/GitHub Version Control',
+          'Week 5: Backend basics, Databases & Form/Auth workflows',
+          'Week 6+: Live Capstone Project, Hosting & Presentation Prep'
+        ],
+        stdTitle: 'MSBTE & Global Industry Standards',
+        standards: [
+          'Follows MSBTE Industrial Training (ITR) weekly diary & task structure',
+          'Guidance for training report, system diagrams & final viva presentation',
+          'Industry-standard GitHub workflow (Branches, Commits, Pull Requests)',
+          'Hands-on debugging & clean code practices used in IT teams'
+        ],
+        roadmap: [
+          { step: 'Week 1-2', title: 'Web Core', desc: 'HTML, CSS, responsive layouts' },
+          { step: 'Week 3-4', title: 'JS & Git', desc: 'Logic, APIs & GitHub workflows' },
+          { step: 'Week 5', title: 'Integration', desc: 'Backend / DB & dynamic features' },
+          { step: 'Week 6+', title: 'Capstone', desc: 'Live deploy & report preparation' }
+        ],
+        tech: ['HTML5', 'CSS3', 'JavaScript', 'React Basics', 'Node.js / PHP', 'Git & GitHub', 'Hosting']
       },
       'int-app': {
-        category: 'Internship Track',
+        category: 'Industrial Internship • MSBTE & Engineering',
         title: 'Mobile App Development Internship',
-        desc: 'Learn to build practical Android and Flutter apps from UI design to database and API integration.',
+        desc: 'Practical industrial training for Diploma (MSBTE) and Degree students focusing on building real-world Android and cross-platform Flutter applications from concept to working APK.',
         img: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=900&q=80',
-        features: ['UI/UX layout & navigation', 'API & database connectivity', 'Testing on real devices', 'Guided project completion']
+        badges: ['6 Weeks / 8 Weeks / Custom', 'MSBTE Aligned', 'Android & Flutter'],
+        modulesTitle: 'Curriculum & Practical Modules',
+        features: [
+          'Week 1–2: Mobile UI/UX basics, Dart/Kotlin fundamentals & layouts',
+          'Week 3–4: Navigation, State Management & Form validation',
+          'Week 5: REST API & Firebase/Database integration',
+          'Week 6+: Real-device testing, APK generation & Demo'
+        ],
+        stdTitle: 'MSBTE & Global Industry Standards',
+        standards: [
+          'Structured weekly logbook support aligned with MSBTE ITR guidelines',
+          'Hands-on emulator & physical Android device testing practices',
+          'Clean project folder architecture & Git version control',
+          'Project documentation, flowcharts & viva readiness support'
+        ],
+        roadmap: [
+          { step: 'Week 1-2', title: 'Foundations', desc: 'UI widgets & Dart/Android basics' },
+          { step: 'Week 3-4', title: 'App Logic', desc: 'Navigation, forms & state' },
+          { step: 'Week 5', title: 'Cloud & API', desc: 'Firebase/DB & live data' },
+          { step: 'Week 6+', title: 'Testing', desc: 'APK build & final submission' }
+        ],
+        tech: ['Flutter', 'Dart', 'Android Studio', 'Firebase', 'REST APIs', 'Git & GitHub']
       },
       'int-marketing': {
-        category: 'Internship Track',
+        category: 'Industrial Internship • Management & IT',
         title: 'Digital Marketing & Branding Internship',
-        desc: 'Practical exposure to Meta ads, content strategy, short-form video reels, and social media management.',
+        desc: 'Industry-oriented practical internship teaching Meta digital marketing fundamentals, content strategy, short-form vertical video (9:16), and campaign analytics aligned with modern agency workflows.',
         img: 'https://images.unsplash.com/photo-1557838923-2985c318be48?auto=format&fit=crop&w=900&q=80',
-        features: ['Campaign planning & Meta basics', 'Reels & poster design workflow', 'Content calendar management', 'Analytics & audience insights']
+        badges: ['4 Weeks / 6 Weeks / Custom', 'Meta Blueprint Aligned', 'Portfolio Ready'],
+        modulesTitle: 'Curriculum & Practical Modules',
+        features: [
+          'Week 1: Digital marketing funnel, audience personas & brand guidelines',
+          'Week 2: Social media content calendar & poster/carousel design',
+          'Week 3: Short-form vertical video (9:16 Reels/Shorts) planning',
+          'Week 4+: Meta Ads basics, campaign metrics & reporting'
+        ],
+        stdTitle: 'Industry & Global Standards',
+        standards: [
+          'Aligned with Meta Digital Marketing core concepts & best practices',
+          'Real-world brand-safety & visual identity consistency training',
+          'Hands-on analytics reading (Reach, Engagement, CTR, Leads)',
+          'Structured internship task log & portfolio project review'
+        ],
+        roadmap: [
+          { step: 'Week 1', title: 'Strategy', desc: 'Audience, funnel & brand voice' },
+          { step: 'Week 2', title: 'Creatives', desc: 'Posters & social content calendar' },
+          { step: 'Week 3', title: 'Video', desc: '9:16 reels & storytelling hooks' },
+          { step: 'Week 4+', title: 'Ads & Data', desc: 'Meta basics & analytics report' }
+        ],
+        tech: ['Meta Business Suite', 'Canva', 'Instagram/YouTube Studio', 'Copywriting', 'Analytics']
       }
     };
 
@@ -136,6 +450,16 @@
     document.getElementById('d-desc').textContent = data.desc;
     document.getElementById('d-img').src = data.img;
     document.getElementById('d-img').alt = data.title;
+    document.getElementById('d-modules-title').textContent = data.modulesTitle || 'Key Highlights';
+    document.getElementById('d-std-title').textContent = data.stdTitle || 'Standards & Deliverables';
+
+    const badgesEl = document.getElementById('d-badges');
+    (data.badges || []).forEach(b => {
+      const span = document.createElement('span');
+      span.className = 'detail-badge';
+      span.textContent = b;
+      badgesEl.appendChild(span);
+    });
 
     const list = document.getElementById('d-features');
     data.features.forEach(item => {
@@ -144,8 +468,32 @@
       list.appendChild(li);
     });
 
+    const stdList = document.getElementById('d-standards');
+    (data.standards || []).forEach(item => {
+      const li = document.createElement('li');
+      li.innerHTML = `<i class="fa-solid fa-shield-halved"></i> ${item}`;
+      stdList.appendChild(li);
+    });
+
+    const roadmapEl = document.getElementById('d-roadmap');
+    (data.roadmap || []).forEach(r => {
+      const div = document.createElement('div');
+      div.className = 'roadmap-step';
+      div.innerHTML = `<span class="r-step">${r.step}</span><h4>${r.title}</h4><p>${r.desc}</p>`;
+      roadmapEl.appendChild(div);
+    });
+
+    const techEl = document.getElementById('d-tech');
+    (data.tech || []).forEach(t => {
+      const span = document.createElement('span');
+      span.className = 'tech-pill';
+      span.textContent = t;
+      techEl.appendChild(span);
+    });
+
     const waMsg = encodeURIComponent(`Hello Shrinanda Infotech, I would like to know more about: ${data.title}`);
     document.getElementById('d-wa').href = `https://wa.me/917038911897?text=${waMsg}`;
+    document.getElementById('d-wa-bottom').href = `https://wa.me/917038911897?text=${waMsg}`;
   </script>
 </body>
 </html>
