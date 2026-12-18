@@ -79,7 +79,7 @@ if (contactForm) {
   });
 }
 
-// Futuristic 3D Particle Globe + 3D Rotating Logo Core (NO outer rings!)
+// Futuristic 3D Particle Globe (Logo is safely centered & always straight in HTML/CSS)
 const canvas = document.getElementById('hero-3d-canvas');
 if (canvas && typeof THREE !== 'undefined') {
   const scene = new THREE.Scene();
@@ -93,7 +93,7 @@ if (canvas && typeof THREE !== 'undefined') {
   const mainGroup = new THREE.Group();
   scene.add(mainGroup);
 
-  // 1) Futuristic 3D Particle Sphere (Brand Colors — Zero outer rings)
+  // Futuristic 3D Particle Sphere (Brand Colors — Zero outer rings)
   const dotCount = 900;
   const dotGeo = new THREE.BufferGeometry();
   const positions = new Float32Array(dotCount * 3);
@@ -118,19 +118,9 @@ if (canvas && typeof THREE !== 'undefined') {
   }
   dotGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   dotGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  const pointsMat = new THREE.PointsMaterial({ size: 0.068, vertexColors: true, transparent: true, opacity: 0.9 });
+  const pointsMat = new THREE.PointsMaterial({ size: 0.072, vertexColors: true, transparent: true, opacity: 0.92 });
   const particleSphere = new THREE.Points(dotGeo, pointsMat);
   mainGroup.add(particleSphere);
-
-  // 2) 3D Rotating Logo Core (rotates together with globe)
-  const logoGroup = new THREE.Group();
-  const logoTex = new THREE.TextureLoader().load('favicon.png');
-  const plateGeo = new THREE.BoxGeometry(1.18, 1.18, 0.16);
-  const faceMat = new THREE.MeshBasicMaterial({ map: logoTex });
-  const sideMat = new THREE.MeshBasicMaterial({ color: 0x0a1128 });
-  const logoCube = new THREE.Mesh(plateGeo, [sideMat, sideMat, sideMat, sideMat, faceMat, faceMat]);
-  logoGroup.add(logoCube);
-  mainGroup.add(logoGroup);
 
   // Interactive Drag + Click Pulse Burst Effect
   let isDragging = false, prevX = 0, prevY = 0;
@@ -152,7 +142,7 @@ if (canvas && typeof THREE !== 'undefined') {
     spinBoost = 0.14;
     pulseScale = 1.18;
     pulseDir = -0.015;
-    pointsMat.size = 0.105;
+    pointsMat.size = 0.11;
   });
 
   function animate() {
@@ -166,7 +156,7 @@ if (canvas && typeof THREE !== 'undefined') {
       pulseScale += pulseDir;
       if (pulseScale < 1) pulseScale = 1;
       particleSphere.scale.set(pulseScale, pulseScale, pulseScale);
-      pointsMat.size = 0.068 + (pulseScale - 1) * 0.2;
+      pointsMat.size = 0.072 + (pulseScale - 1) * 0.2;
     }
     renderer.render(scene, camera);
   }
