@@ -1,7 +1,7 @@
 :root {
   --bg-page: #ffffff;
   --bg-alt: #f8fafc;
-  --navy: #0a1128;
+  --navy: #081c45;
   --orange: #ff7a00;
   --pink: #d9257a;
   --purple: #6a0dad;
@@ -42,7 +42,7 @@ body {
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-light);
   z-index: 1000;
-  box-shadow: 0 2px 14px rgba(10, 17, 40, 0.05);
+  box-shadow: 0 2px 14px rgba(8, 28, 69, 0.05);
 }
 
 .logo-wrap {
@@ -51,10 +51,7 @@ body {
   font-weight: 800; font-size: 1.2rem;
 }
 .logo-wrap img {
-  height: 42px; width: 42px;
-  border-radius: 50%;
-  background: #0a1128;
-  padding: 5px;
+  height: 42px; width: auto;
   object-fit: contain;
 }
 
@@ -138,21 +135,22 @@ body {
   display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
 
-/* Circular Navy-Blue Logo Core with ONE Clean Orange Ring */
+/* Circular Logo Core matched to exact logo navy blue (#081c45) + ONE Clean Orange Ring */
 .globe-logo-3d {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   width: 124px; height: 124px;
   border-radius: 50%;
-  background: #0a1128;
+  overflow: hidden;
+  background: #081c45;
   display: flex; justify-content: center; align-items: center;
   padding: 16px;
   z-index: 2;
   pointer-events: none;
   border: 2.5px solid #ff7a00;
   box-shadow:
-    0 16px 34px rgba(10, 17, 40, 0.28),
+    0 16px 34px rgba(8, 28, 69, 0.28),
     0 0 0 6px rgba(255, 122, 0, 0.14);
   animation: logoFloat3D 4s ease-in-out infinite;
 }
@@ -160,6 +158,7 @@ body {
 .globe-logo-3d img {
   width: 100%; height: 100%;
   object-fit: contain;
+  display: block;
 }
 
 @keyframes logoFloat3D {
@@ -234,13 +233,14 @@ body {
   display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 30px; align-items: center;
 }
 .about-logo-circle {
-  width: 150px; height: 150px; margin: 0 auto;
-  border-radius: 50%; background: #0a1128;
-  padding: 20px; border: 3px solid #ff7a00;
+  width: 150px; height: auto; margin: 0 auto;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 28px rgba(10, 17, 40, 0.2);
 }
-.about-logo-circle img { width: 100%; height: 100%; object-fit: contain; }
+.about-logo-circle img {
+  width: 100%; height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+}
 
 /* Contact Layout */
 .contact-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 30px; align-items: start; }
