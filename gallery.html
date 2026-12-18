@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life at Shrinanda Infotech | Office Gallery</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .filter-bar { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-bottom:35px; }
+    .filter-btn { padding:8px 20px; border-radius:30px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.04); color:#fff; cursor:pointer; }
+    .filter-btn.active, .filter-btn:hover { background:linear-gradient(135deg,#ff9e00,#d9257a,#7209b7); border-color:transparent; }
+    .gallery-item { position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,0.12); background:#050918; cursor:pointer; aspect-ratio:4/3; }
+    .gallery-item img, .gallery-item video { width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
+    .gallery-item:hover img, .gallery-item:hover video { transform:scale(1.08); }
+    .gallery-overlay { position:absolute; inset:0; background:linear-gradient(to top, rgba(7,13,31,0.92), transparent 60%); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; opacity:0; transition:opacity 0.35s ease; }
+    .gallery-item:hover .gallery-overlay { opacity:1; }
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(5,9,24,0.92); backdrop-filter:blur(8px); z-index:2000; justify-content:center; align-items:center; padding:20px; }
+    .lightbox.open { display:flex; }
+    .lightbox-content { max-width:90vw; max-height:85vh; border-radius:12px; }
+    .lightbox-close { position:absolute; top:20px; right:30px; font-size:2.2rem; color:#fff; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
+  <nav class="navbar" style="top:3px;">
+    <a href="index.html" class="logo-wrap">
+      <img src="favicon.png" alt="Shrinanda Infotech Logo" />
+      <span>Shrinanda Infotech</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="gallery.html" class="active">Gallery</a></li>
+    </ul>
+    <a href="https://wa.me/917038911897" target="_blank" class="btn btn-primary">Connect</a>
+  </nav>
+
+  <section class="section" style="padding-top: 130px;">
+    <h1 class="section-title">Life at <span class="grad-text">Shrinanda Infotech</span></h1>
+    <p class="section-sub">ऑफिसचे क्षण, दिवाळी सेलिब्रेशन, गुडीज वाटप आणि विद्यार्थ्यांचे वर्कशॉप.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="Celebration">Celebration</button>
+      <button class="filter-btn" data-filter="Office">Office</button>
+      <button class="filter-btn" data-filter="Workshop">Workshop</button>
+    </div>
+
+    <div class="grid" id="gallery-grid"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <div id="lightbox-body" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <a href="https://wa.me/917038911897" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+  <script src="script.js"></script>
+  <script>
+    const grid = document.getElementById('gallery-grid');
+    let allItems = [];
+    fetch('gallery-data.json')
+      .then(r => r.json())
+      .then(data => { allItems = data; render('all'); })
+      .catch(() => { grid.innerHTML = '<p style="text-align:center;color:#b0b8d1;">लवकरच नवीन फोटो आणि व्हिडिओ येथे दिसतील.</p>'; });
+
+    function render(filter) {
+      grid.innerHTML = '';
+      const list = filter === 'all' ? allItems : allItems.filter(i => i.category === filter);
+      list.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'gallery-item';
+        const tag = item.type === 'video'
+          ? `<video src="${item.url}" muted loop autoplay playsinline></video>`
+          : `<img src="${item.url}" alt="${item.title}" loading="lazy">`;
+        el.innerHTML = `${tag}<div class="gallery-overlay"><h4>${item.title}</h4><small style="color:#ff9e00;">${item.date} • ${item.category}</small></div>`;
+        el.onclick = () => openLightbox(item);
+        grid.appendChild(el);
+      });
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.filter);
+      });
+    });
+    function openLightbox(item) {
+      const lb = document.getElementById('lightbox');
+      const box = document.getElementById('lightbox-body');
+      box.innerHTML = item.type === 'video'
+        ? `<video src="${item.url}" controls autoplay class="lightbox-content"></video>`
+        : `<img src="${item.url}" alt="${item.title}" class="lightbox-content">`;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.getElementById('lightbox-body').innerHTML = '';
+    }
+  </script>
+</body>
+</html>
