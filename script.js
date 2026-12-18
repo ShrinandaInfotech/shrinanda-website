@@ -1,180 +1,194 @@
-// 1. Mobile Menu Toggle
-const menuBtn = document.getElementById('menu-toggle');
+// Mobile Menu Toggle
+const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
-if (menuBtn && navLinks) {
-  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 }
 
-// 2. Scroll Progress Bar
-const progressBar = document.getElementById('scroll-progress');
+// Scroll Progress Bar
 window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  if (progressBar && docHeight > 0) {
-    progressBar.style.width = `${(scrollTop / docHeight) * 100}%`;
-  }
+  const bar = document.getElementById('scroll-progress');
+  if (!bar) return;
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  bar.style.width = `${(scrollTop / height) * 100}%`;
 });
 
-// 3. Soft Cursor Glow (Desktop)
-const cursorGlow = document.querySelector('.cursor-glow');
-if (cursorGlow && window.matchMedia('(pointer: fine)').matches) {
-  document.addEventListener('mousemove', (e) => {
-    cursorGlow.style.left = `${e.clientX}px`;
-    cursorGlow.style.top = `${e.clientY}px`;
-  });
+// Typewriter Effect
+const typeEl = document.getElementById('typewriter');
+if (typeEl) {
+  const phrases = [
+    'Web & Mobile App Development',
+    'Diploma & Engineering Internships',
+    'Live Major Project Guidance',
+    'Academic MoU & Tech Workshops'
+  ];
+  let pIdx = 0, cIdx = 0, deleting = false;
+  function typeLoop() {
+    const current = phrases[pIdx];
+    typeEl.textContent = deleting ? current.substring(0, cIdx--) : current.substring(0, cIdx++);
+    let speed = deleting ? 45 : 85;
+    if (!deleting && cIdx === current.length + 1) { speed = 1500; deleting = true; }
+    else if (deleting && cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; speed = 400; }
+    setTimeout(typeLoop, speed);
+  }
+  typeLoop();
 }
 
-// 4. Scroll Reveal Animation
-const revealObs = new IntersectionObserver((entries) => {
+// Scroll Reveal & Animated Counters
+const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.querySelectorAll('.counter').forEach(counter => {
+        if (counter.dataset.done) return;
+        counter.dataset.done = 'true';
+        const target = +counter.dataset.target;
+        const suffix = counter.dataset.suffix || '';
+        let count = 0;
+        const step = Math.max(1, Math.ceil(target / 45));
+        const timer = setInterval(() => {
+          count += step;
+          if (count >= target) { counter.textContent = target + suffix; clearInterval(timer); }
+          else counter.textContent = count + suffix;
+        }, 30);
+      });
+    }
   });
 }, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// 5. Animated Counters
-document.querySelectorAll('.counter').forEach(el => {
-  const target = +el.dataset.target;
-  const suffix = el.dataset.suffix || '';
-  let current = 0;
-  const step = Math.max(1, Math.ceil(target / 60));
-  const tick = () => {
-    current += step;
-    if (current < target) {
-      el.innerText = current + suffix;
-      requestAnimationFrame(tick);
-    } else {
-      el.innerText = target + suffix;
-    }
-  };
-  tick();
-});
-
-// 6. Typewriter Effect in Hero
-const twEl = document.getElementById('typewriter');
-if (twEl) {
-  const words = [
-    'Custom Software & Web Apps',
-    'Diploma & Engineering Internships',
-    'Guest Lectures & Tech Workshops',
-    'Cloud, E-Commerce & Digital Growth'
-  ];
-  let wi = 0, ci = 0, del = false;
-  const loop = () => {
-    const word = words[wi];
-    twEl.textContent = del ? word.slice(0, ci--) : word.slice(0, ci++);
-    if (!del && ci === word.length + 1) {
-      del = true;
-      setTimeout(loop, 1400);
-      return;
-    }
-    if (del && ci === 0) {
-      del = false;
-      wi = (wi + 1) % words.length;
-    }
-    setTimeout(loop, del ? 45 : 85);
-  };
-  loop();
-}
-
-// 7. 3D Tilt Effect on Cards
-document.querySelectorAll('.tilt-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rx = ((y / rect.height) - 0.5) * -10;
-    const ry = ((x / rect.width) - 0.5) * 10;
-    card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
-  });
-});
-
-// 8. Live Event Countdown Timer (Target Date अपडेट करू शकतोस)
+// Event Countdown
 const cdEl = document.getElementById('event-countdown');
 if (cdEl) {
-  const targetDate = new Date('2027-01-15T10:00:00+05:30').getTime();
-  const updateCD = () => {
-    const diff = targetDate - Date.now();
-    if (diff <= 0) {
-      cdEl.innerHTML = '<div class="cd-unit"><span>LIVE</span><small>Event Active</small></div>';
-      return;
-    }
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + 14);
+  function updateCD() {
+    const diff = targetDate - new Date();
+    const d = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
+    const h = Math.max(0, Math.floor((diff / (1000 * 60 * 60)) % 24));
+    const m = Math.max(0, Math.floor((diff / 1000 / 60) % 60));
+    const s = Math.max(0, Math.floor((diff / 1000) % 60));
     cdEl.innerHTML = `
       <div class="cd-unit"><span>${d}</span><small>Days</small></div>
-      <div class="cd-unit"><span>${h}</span><small>Hrs</small></div>
-      <div class="cd-unit"><span>${m}</span><small>Min</small></div>
-      <div class="cd-unit"><span>${s}</span><small>Sec</small></div>
-    `;
-  };
+      <div class="cd-unit"><span>${h}</span><small>Hours</small></div>
+      <div class="cd-unit"><span>${m}</span><small>Mins</small></div>
+      <div class="cd-unit"><span>${s}</span><small>Secs</small></div>`;
+  }
   updateCD();
   setInterval(updateCD, 1000);
 }
 
-// 9. 3D Rotating Tech Globe in Hero (Three.js)
+// Smooth 3D Tilt Cards
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    card.style.transform = `perspective(900px) rotateX(${(-y / 25).toFixed(2)}deg) rotateY(${(x / 25).toFixed(2)}deg) translateY(-4px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+  });
+});
+
+// Premium Interactive 3D Tech Globe (Brand Colors on White Theme)
 const canvas = document.getElementById('hero-3d-canvas');
 if (canvas && typeof THREE !== 'undefined') {
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
-  camera.position.z = 3.2;
+  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / (canvas.clientHeight || 380), 0.1, 1000);
+  camera.position.z = 5.2;
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight || 380);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // Wireframe Icosahedron Globe
-  const geo = new THREE.IcosahedronGeometry(1.05, 2);
-  const mat = new THREE.MeshBasicMaterial({ color: 0xff9e00, wireframe: true, transparent: true, opacity: 0.45 });
-  const globe = new THREE.Mesh(geo, mat);
-  scene.add(globe);
+  const group = new THREE.Group();
+  scene.add(group);
 
-  // Inner Glowing Core
-  const innerGeo = new THREE.SphereGeometry(0.65, 24, 24);
-  const innerMat = new THREE.MeshBasicMaterial({ color: 0x7209b7, wireframe: true, transparent: true, opacity: 0.35 });
-  const core = new THREE.Mesh(innerGeo, innerMat);
-  scene.add(core);
+  // Core Network Wireframe Sphere (Deep Purple)
+  const coreGeo = new THREE.IcosahedronGeometry(1.55, 3);
+  const coreMat = new THREE.MeshBasicMaterial({
+    color: 0x6a0dad,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.28
+  });
+  group.add(new THREE.Mesh(coreGeo, coreMat));
 
-  // Orbiting Particles
-  const pGeo = new THREE.BufferGeometry();
-  const pCount = 260;
-  const pos = new Float32Array(pCount * 3);
-  for (let i = 0; i < pCount * 3; i++) {
-    pos[i] = (Math.random() - 0.5) * 4.2;
+  // Glowing Tech Nodes around Globe (Orange, Pink, Purple)
+  const dotGeo = new THREE.BufferGeometry();
+  const dotCount = 260;
+  const positions = new Float32Array(dotCount * 3);
+  const colors = new Float32Array(dotCount * 3);
+  const palette = [
+    new THREE.Color(0xff7a00),
+    new THREE.Color(0xd9257a),
+    new THREE.Color(0x6a0dad)
+  ];
+  for (let i = 0; i < dotCount; i++) {
+    const phi = Math.acos(-1 + (2 * i) / dotCount);
+    const theta = Math.sqrt(dotCount * Math.PI) * phi;
+    const r = 1.6 + Math.random() * 0.15;
+    positions[i * 3] = r * Math.cos(theta) * Math.sin(phi);
+    positions[i * 3 + 1] = r * Math.sin(theta) * Math.sin(phi);
+    positions[i * 3 + 2] = r * Math.cos(phi);
+    const c = palette[i % palette.length];
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
   }
-  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const pMat = new THREE.PointsMaterial({ color: 0xd9257a, size: 0.03 });
-  const particles = new THREE.Points(pGeo, pMat);
-  scene.add(particles);
+  dotGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  dotGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  const dotMat = new THREE.PointsMaterial({ size: 0.08, vertexColors: true, transparent: true, opacity: 0.95 });
+  group.add(new THREE.Points(dotGeo, dotMat));
 
-  let mouseX = 0, mouseY = 0;
-  document.addEventListener('mousemove', (e) => {
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+  // Orbiting Ring 1 (Orange)
+  const ring1 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.15, 0.02, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0xff7a00, transparent: true, opacity: 0.7 })
+  );
+  ring1.rotation.x = Math.PI / 2.4;
+  ring1.rotation.y = Math.PI / 6;
+  group.add(ring1);
+
+  // Orbiting Ring 2 (Pink)
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.35, 0.015, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0xd9257a, transparent: true, opacity: 0.55 })
+  );
+  ring2.rotation.x = -Math.PI / 3;
+  ring2.rotation.y = -Math.PI / 4;
+  group.add(ring2);
+
+  // Mouse Drag & Hover Interaction
+  let isDragging = false, prevX = 0, prevY = 0;
+  let targetRotY = 0, targetRotX = 0;
+  canvas.addEventListener('pointerdown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; canvas.style.cursor = 'grabbing'; });
+  window.addEventListener('pointerup', () => { isDragging = false; canvas.style.cursor = 'grab'; });
+  window.addEventListener('pointermove', (e) => {
+    if (isDragging) {
+      targetRotY += (e.clientX - prevX) * 0.008;
+      targetRotX += (e.clientY - prevY) * 0.008;
+      prevX = e.clientX; prevY = e.clientY;
+    }
   });
 
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isDragging) { targetRotY += 0.004; }
+    group.rotation.y += (targetRotY - group.rotation.y) * 0.1;
+    group.rotation.x += (targetRotX - group.rotation.x) * 0.1;
+    ring1.rotation.z += 0.006;
+    ring2.rotation.z -= 0.005;
+    renderer.render(scene, camera);
+  }
+  animate();
+
   window.addEventListener('resize', () => {
-    if (!canvas.parentElement) return;
-    const w = canvas.parentElement.clientWidth;
-    const h = canvas.parentElement.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight || 380;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
   });
-
-  const animate = () => {
-    requestAnimationFrame(animate);
-    globe.rotation.y += 0.004;
-    globe.rotation.x += 0.002 + (mouseY * 0.02);
-    globe.rotation.z += mouseX * 0.01;
-    core.rotation.y -= 0.006;
-    particles.rotation.y += 0.0015;
-    renderer.render(scene, camera);
-  };
-  animate();
 }
