@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects & Idea Generator | Shrinanda Infotech</title>
+  <link rel="icon" href="favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .idea-box {
+      background: linear-gradient(135deg, rgba(255,158,0,0.08), rgba(114,9,183,0.12));
+      border: 1px solid rgba(255,158,0,0.35);
+      border-radius: 20px;
+      padding: 32px;
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .idea-controls {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center; margin: 20px 0;
+    }
+    .idea-select {
+      padding: 12px 18px; border-radius: 12px;
+      background: #0a1128; color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.95rem;
+    }
+    .idea-result {
+      margin-top: 20px; padding: 18px;
+      background: rgba(7,13,31,0.75);
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.12);
+      min-height: 70px;
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
+  <nav class="navbar" style="top:3px;">
+    <a href="index.html" class="logo-wrap">
+      <img src="favicon.png" alt="Shrinanda Infotech Logo" />
+      <span>Shrinanda Infotech</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="internships.html">Internships</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+    </ul>
+    <a href="https://wa.me/917038911897?text=Hello%20Shrinanda%20Infotech,%20I%20want%20project%20guidance." target="_blank" class="btn btn-primary">Enquire</a>
+  </nav>
+
+  <section class="section" style="padding-top: 130px;">
+    <h1 class="section-title">Major <span class="grad-text">Project Idea Generator</span></h1>
+    <p class="section-sub">तुमची शाखा आणि आवडता विषय निवडा — आणि लगेच युनिक प्रोजेक्ट आयडिया मिळवा!</p>
+
+    <div class="idea-box reveal">
+      <div class="idea-controls">
+        <select id="branch-select" class="idea-select">
+          <option value="web">Web Development</option>
+          <option value="ai">Python / AI & ML</option>
+          <option value="app">Mobile App (Android/Flutter)</option>
+          <option value="iot">IoT / Smart Systems</option>
+        </select>
+        <button class="btn btn-primary" id="gen-idea-btn">Generate Idea</button>
+      </div>
+      <div class="idea-result" id="idea-result">
+        <p style="color:#b0b8d1;">वरचा विषय निवडून <strong>Generate Idea</strong> वर क्लिक करा.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal">
+    <h2 class="section-title">Our Featured <span class="grad-text">Projects</span></h2>
+    <p class="section-sub">आम्ही पूर्ण केलेले क्लायंट आणि अकॅडमिक प्रोजेक्ट्स.</p>
+    <div class="grid">
+      <div class="card tilt-card">
+        <span class="hero-tag">Web App</span>
+        <h3>Smart Student Lead & CRM Portal</h3>
+        <p>Google Sheets आणि WhatsApp Click-to-Chat सोबत जोडलेले चौकशी ट्रॅकिंग सिस्टीम.</p>
+      </div>
+      <div class="card tilt-card">
+        <span class="hero-tag">E-Commerce</span>
+        <h3>Multi-Vendor Online Store</h3>
+        <p>प्रॉडक्ट कॅटलॉग, कार्ट, ऑर्डर ट्रॅकिंग आणि मोबाईल-फर्स्ट डिझाईनसह पूर्ण ई-कॉमर्स प्लॅटफॉर्म.</p>
+      </div>
+      <div class="card tilt-card">
+        <span class="hero-tag">AI / Automation</span>
+        <h3>Attendance & Analytics Dashboard</h3>
+        <p>विद्यार्थी व कर्मचाऱ्यांसाठी स्मार्ट अटेंडन्स ट्रॅकिंग आणि मंथली रिपोर्ट जनरेटर.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Shrinanda Infotech, Nashik. All rights reserved.</p>
+    <p style="margin-top:6px;">
+      📞 <a href="tel:7038911897" style="color:#ff9e00;text-decoration:none;">7038911897</a> |
+      ✉️ <a href="mailto:info@shrinandainfotech.com" style="color:#ff9e00;text-decoration:none;">info@shrinandainfotech.com</a>
+    </p>
+  </footer>
+
+  <a href="https://wa.me/917038911897" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+  <script src="script.js"></script>
+  <script>
+    const ideas = {
+      web: [
+        "Campus Placement & Internship Tracking Portal with Resume Builder",
+        "Smart Society Maintenance & Visitor Management Web App",
+        "Local Business Booking & Digital Invoice Management System"
+      ],
+      ai: [
+        "AI Resume Screener & Skill Gap Analyzer for Students",
+        "Smart Crop Disease Detection Web App for Farmers",
+        "Automated Traffic Sign & Helmet Detection System"
+      ],
+      app: [
+        "College Event RSVP & Live Notice Board Mobile App",
+        "Personal Expense Tracker with Monthly Budget Alerts",
+        "Emergency SOS & Nearby Clinic Finder App"
+      ],
+      iot: [
+        "Smart Classroom Power Automation (Motion & Light Sensor)",
+        "IoT-Based Water Tank Level Monitor with Mobile Alert",
+        "Smart Warehouse Smoke Extraction & Alert Prototype"
+      ]
+    };
+    const btn = document.getElementById('gen-idea-btn');
+    const out = document.getElementById('idea-result');
+    const sel = document.getElementById('branch-select');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const list = ideas[sel.value];
+        const pick = list[Math.floor(Math.random() * list.length)];
+        const waText = encodeURIComponent(`Hello Shrinanda Infotech, I want guidance for this Major Project idea: ${pick}`);
+        out.innerHTML = `
+          <h3 style="color:#ff9e00; margin-bottom:10px;">${pick}</h3>
+          <a href="https://wa.me/917038911897?text=${waText}" target="_blank" class="btn btn-outline" style="padding:8px 18px;font-size:0.9rem;">Get Guidance on WhatsApp</a>
+        `;
+      });
+    }
+  </script>
+</body>
+</html>
