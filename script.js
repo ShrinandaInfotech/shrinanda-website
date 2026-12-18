@@ -79,7 +79,7 @@ if (contactForm) {
   });
 }
 
-// Futuristic 3D Particle Globe (Logo is safely centered & always straight in HTML/CSS)
+// Futuristic 3D Particle Globe (Slower idle speed: 0.002)
 const canvas = document.getElementById('hero-3d-canvas');
 if (canvas && typeof THREE !== 'undefined') {
   const scene = new THREE.Scene();
@@ -93,16 +93,15 @@ if (canvas && typeof THREE !== 'undefined') {
   const mainGroup = new THREE.Group();
   scene.add(mainGroup);
 
-  // Futuristic 3D Particle Sphere (Brand Colors — Zero outer rings)
   const dotCount = 900;
   const dotGeo = new THREE.BufferGeometry();
   const positions = new Float32Array(dotCount * 3);
   const colors = new Float32Array(dotCount * 3);
   const palette = [
-    new THREE.Color(0x0a1128), // Brand Navy
-    new THREE.Color(0x6a0dad), // Brand Purple
-    new THREE.Color(0xd9257a), // Brand Pink
-    new THREE.Color(0xff7a00)  // Brand Orange
+    new THREE.Color(0x0a1128),
+    new THREE.Color(0x6a0dad),
+    new THREE.Color(0xd9257a),
+    new THREE.Color(0xff7a00)
   ];
   for (let i = 0; i < dotCount; i++) {
     const phi = Math.acos(-1 + (2 * i) / dotCount);
@@ -122,7 +121,6 @@ if (canvas && typeof THREE !== 'undefined') {
   const particleSphere = new THREE.Points(dotGeo, pointsMat);
   mainGroup.add(particleSphere);
 
-  // Interactive Drag + Click Pulse Burst Effect
   let isDragging = false, prevX = 0, prevY = 0;
   let targetRotY = 0, targetRotX = 0.2;
   let spinBoost = 0, pulseScale = 1, pulseDir = 0;
@@ -147,7 +145,7 @@ if (canvas && typeof THREE !== 'undefined') {
 
   function animate() {
     requestAnimationFrame(animate);
-    if (!isDragging) { targetRotY += 0.0055 + spinBoost; }
+    if (!isDragging) { targetRotY += 0.002 + spinBoost; }
     spinBoost *= 0.94;
     mainGroup.rotation.y += (targetRotY - mainGroup.rotation.y) * 0.12;
     mainGroup.rotation.x += (targetRotX - mainGroup.rotation.x) * 0.12;
