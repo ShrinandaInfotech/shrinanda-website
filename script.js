@@ -14,14 +14,14 @@ window.addEventListener('scroll', () => {
   bar.style.width = `${(scrollTop / height) * 100}%`;
 });
 
-// Typewriter Effect
+// Typewriter Effect with Tech | Culture | Future first
 const typeEl = document.getElementById('typewriter');
 if (typeEl) {
   const phrases = [
+    'Tech | Culture | Future',
     'Web & Mobile App Development',
     'Diploma & Engineering Internships',
-    'Live Major Project Guidance',
-    'Academic MoU & Tech Workshops'
+    'Live Major Project Guidance'
   ];
   let pIdx = 0, cIdx = 0, deleting = false;
   function typeLoop() {
@@ -58,27 +58,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// Event Countdown
-const cdEl = document.getElementById('event-countdown');
-if (cdEl) {
-  const targetDate = new Date();
-  targetDate.setDate(targetDate.getDate() + 14);
-  function updateCD() {
-    const diff = targetDate - new Date();
-    const d = Math.max(0, Math.floor(diff / (1000 * 60 * 60 * 24)));
-    const h = Math.max(0, Math.floor((diff / (1000 * 60 * 60)) % 24));
-    const m = Math.max(0, Math.floor((diff / 1000 / 60) % 60));
-    const s = Math.max(0, Math.floor((diff / 1000) % 60));
-    cdEl.innerHTML = `
-      <div class="cd-unit"><span>${d}</span><small>Days</small></div>
-      <div class="cd-unit"><span>${h}</span><small>Hours</small></div>
-      <div class="cd-unit"><span>${m}</span><small>Mins</small></div>
-      <div class="cd-unit"><span>${s}</span><small>Secs</small></div>`;
-  }
-  updateCD();
-  setInterval(updateCD, 1000);
-}
-
 // Smooth 3D Tilt Cards
 document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mousemove', (e) => {
@@ -92,44 +71,43 @@ document.querySelectorAll('.tilt-card').forEach(card => {
   });
 });
 
-// Premium Interactive 3D Tech Globe (Brand Colors on White Theme)
+// Premium Interactive 3D Tech Globe with Shrinanda Infotech Logo Inside
 const canvas = document.getElementById('hero-3d-canvas');
 if (canvas && typeof THREE !== 'undefined') {
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / (canvas.clientHeight || 380), 0.1, 1000);
-  camera.position.z = 5.2;
+  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / (canvas.clientHeight || 400), 0.1, 1000);
+  camera.position.z = 5.5;
 
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  renderer.setSize(canvas.clientWidth, canvas.clientHeight || 380);
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight || 400);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
   const group = new THREE.Group();
   scene.add(group);
 
-  // Core Network Wireframe Sphere (Deep Purple)
-  const coreGeo = new THREE.IcosahedronGeometry(1.55, 3);
-  const coreMat = new THREE.MeshBasicMaterial({
-    color: 0x6a0dad,
-    wireframe: true,
-    transparent: true,
-    opacity: 0.28
+  // Center Company Logo Sprite
+  const logoLoader = new THREE.TextureLoader();
+  logoLoader.load('favicon.png', (texture) => {
+    const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+    const logoSprite = new THREE.Sprite(spriteMat);
+    logoSprite.scale.set(1.5, 1.5, 1);
+    scene.add(logoSprite);
   });
-  group.add(new THREE.Mesh(coreGeo, coreMat));
 
-  // Glowing Tech Nodes around Globe (Orange, Pink, Purple)
+  // Outer Tech Nodes Sphere
   const dotGeo = new THREE.BufferGeometry();
-  const dotCount = 260;
+  const dotCount = 320;
   const positions = new Float32Array(dotCount * 3);
   const colors = new Float32Array(dotCount * 3);
   const palette = [
-    new THREE.Color(0xff7a00),
-    new THREE.Color(0xd9257a),
-    new THREE.Color(0x6a0dad)
+    new THREE.Color(0xff7a00), // Orange
+    new THREE.Color(0xd9257a), // Pink
+    new THREE.Color(0x6a0dad)  // Purple
   ];
   for (let i = 0; i < dotCount; i++) {
     const phi = Math.acos(-1 + (2 * i) / dotCount);
     const theta = Math.sqrt(dotCount * Math.PI) * phi;
-    const r = 1.6 + Math.random() * 0.15;
+    const r = 1.85 + Math.random() * 0.12;
     positions[i * 3] = r * Math.cos(theta) * Math.sin(phi);
     positions[i * 3 + 1] = r * Math.sin(theta) * Math.sin(phi);
     positions[i * 3 + 2] = r * Math.cos(phi);
@@ -140,28 +118,35 @@ if (canvas && typeof THREE !== 'undefined') {
   }
   dotGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
   dotGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  const dotMat = new THREE.PointsMaterial({ size: 0.08, vertexColors: true, transparent: true, opacity: 0.95 });
-  group.add(new THREE.Points(dotGeo, dotMat));
+  group.add(new THREE.Points(dotGeo, new THREE.PointsMaterial({ size: 0.085, vertexColors: true, transparent: true, opacity: 0.95 })));
 
-  // Orbiting Ring 1 (Orange)
+  // Glowing Orbiting Ring 1 (Orange)
   const ring1 = new THREE.Mesh(
-    new THREE.TorusGeometry(2.15, 0.02, 16, 100),
-    new THREE.MeshBasicMaterial({ color: 0xff7a00, transparent: true, opacity: 0.7 })
+    new THREE.TorusGeometry(2.25, 0.028, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0xff7a00, transparent: true, opacity: 0.85 })
   );
-  ring1.rotation.x = Math.PI / 2.4;
+  ring1.rotation.x = Math.PI / 2.5;
   ring1.rotation.y = Math.PI / 6;
   group.add(ring1);
 
-  // Orbiting Ring 2 (Pink)
+  // Glowing Orbiting Ring 2 (Pink)
   const ring2 = new THREE.Mesh(
-    new THREE.TorusGeometry(2.35, 0.015, 16, 100),
-    new THREE.MeshBasicMaterial({ color: 0xd9257a, transparent: true, opacity: 0.55 })
+    new THREE.TorusGeometry(2.5, 0.022, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0xd9257a, transparent: true, opacity: 0.7 })
   );
   ring2.rotation.x = -Math.PI / 3;
   ring2.rotation.y = -Math.PI / 4;
   group.add(ring2);
 
-  // Mouse Drag & Hover Interaction
+  // Soft Purple Orbiting Ring 3
+  const ring3 = new THREE.Mesh(
+    new THREE.TorusGeometry(2.75, 0.014, 16, 100),
+    new THREE.MeshBasicMaterial({ color: 0x6a0dad, transparent: true, opacity: 0.45 })
+  );
+  ring3.rotation.x = Math.PI / 2;
+  group.add(ring3);
+
+  // Drag Interaction
   let isDragging = false, prevX = 0, prevY = 0;
   let targetRotY = 0, targetRotX = 0;
   canvas.addEventListener('pointerdown', (e) => { isDragging = true; prevX = e.clientX; prevY = e.clientY; canvas.style.cursor = 'grabbing'; });
@@ -176,17 +161,18 @@ if (canvas && typeof THREE !== 'undefined') {
 
   function animate() {
     requestAnimationFrame(animate);
-    if (!isDragging) { targetRotY += 0.004; }
+    if (!isDragging) { targetRotY += 0.0045; }
     group.rotation.y += (targetRotY - group.rotation.y) * 0.1;
     group.rotation.x += (targetRotX - group.rotation.x) * 0.1;
-    ring1.rotation.z += 0.006;
-    ring2.rotation.z -= 0.005;
+    ring1.rotation.z += 0.008;
+    ring2.rotation.z -= 0.006;
+    ring3.rotation.z += 0.004;
     renderer.render(scene, camera);
   }
   animate();
 
   window.addEventListener('resize', () => {
-    const w = canvas.clientWidth, h = canvas.clientHeight || 380;
+    const w = canvas.clientWidth, h = canvas.clientHeight || 400;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
