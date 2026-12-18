@@ -35,7 +35,7 @@ body {
   z-index: 2001;
 }
 
-/* Clean White Navbar (No Notice Ticker!) */
+/* Clean White Navbar */
 .navbar {
   position: fixed;
   top: 0; left: 0; width: 100%;
@@ -62,7 +62,7 @@ body {
 
 .logo-wrap img {
   height: 42px; width: auto;
-  object-fit: contain; /* मूळ लोगो जसाच्या तसा */
+  object-fit: contain;
 }
 
 .nav-links {
@@ -234,7 +234,7 @@ body {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 24px;
 }
 
@@ -261,6 +261,55 @@ body {
 
 .card h3 { margin-bottom: 10px; font-size: 1.25rem; color: var(--navy); }
 .card p { color: var(--text-muted); font-size: 0.95rem; }
+
+/* Service Image Cards */
+.service-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-wrap {
+  width: 100%;
+  height: 185px;
+  overflow: hidden;
+  background: #f1f5f9;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.service-card:hover .card-img-wrap img {
+  transform: scale(1.08);
+}
+
+.card-body {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--pink);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.card-link:hover {
+  color: var(--orange);
+  transform: translateX(5px);
+}
 
 /* Event Notice Board Card */
 .notice-board {
