@@ -108,6 +108,22 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
+.tagline-highlight {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.tagline-highlight span {
+  color: var(--orange);
+  -webkit-text-fill-color: var(--orange);
+  margin: 0 6px;
+}
+
 .btn {
   display: inline-block;
   padding: 12px 26px;
@@ -311,7 +327,7 @@ body {
   transform: translateX(5px);
 }
 
-/* Event Notice Board Card */
+/* Info Box / Notice Board Card */
 .notice-board {
   background: linear-gradient(135deg, rgba(255,122,0,0.06), rgba(106,13,173,0.06));
   border: 1.5px solid rgba(217, 37, 122, 0.25);
