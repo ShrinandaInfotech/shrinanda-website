@@ -66,6 +66,19 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+// Make entire Service / Project / Internship card clickable
+document.querySelectorAll('.service-card').forEach(card => {
+  const link = card.querySelector('.card-link');
+  if (link) {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) {
+        window.location.href = link.getAttribute('href');
+      }
+    });
+  }
+});
+
 // Contact Form -> WhatsApp
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
